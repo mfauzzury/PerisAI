@@ -87,6 +87,17 @@ function setup({
 const consent = () => screen.queryByText(/By continuing/i);
 const footerBar = () => document.querySelector('[role="contentinfo"]');
 
+describe('AuthLayout brand panel', () => {
+  test('names the app, the owner and both logos beside the form', () => {
+    setup({ pathname: 'login' });
+
+    expect(screen.getByRole('heading', { name: /secure ai chat/i })).toBeInTheDocument();
+    expect(screen.getByAltText('MIMOS Solutions')).toBeInTheDocument();
+    expect(screen.getByText(/A product of MIMOS Solutions/i)).toBeInTheDocument();
+    expect(screen.getByRole('form', { name: 'Registration form' })).toBeInTheDocument();
+  });
+});
+
 describe('AuthLayout legal placement', () => {
   /** The registration form states the consent itself, under its own submit
    *  button (Registration.spec covers that); the layout's part is dropping the

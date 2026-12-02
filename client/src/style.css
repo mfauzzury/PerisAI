@@ -1023,3 +1023,75 @@ html[data-input-modality='keyboard']
 .ReactVirtualized__Grid {
   direction: inherit !important;
 }
+
+/*
+ * Sign-in brand panel. A fixed brand surface that looks the same in light and dark mode, so it
+ * carries its own colors instead of reading theme tokens: a black field, a faint vertical grid
+ * and three slowly floating rounded rectangles.
+ */
+.auth-brand {
+  --auth-brand-accent: #cc1eb2;
+  background-color: #000;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(100% / 7 - 1px),
+    rgb(255 255 255 / 0.05) calc(100% / 7 - 1px),
+    rgb(255 255 255 / 0.05) calc(100% / 7)
+  );
+}
+
+.auth-brand-shape {
+  position: absolute;
+  width: 360px;
+  height: 250px;
+  border-radius: 20px;
+  transform: rotate(45deg);
+}
+
+.auth-brand-shape-1 {
+  top: -90px;
+  right: 20px;
+  background-color: var(--auth-brand-accent);
+  mix-blend-mode: screen;
+}
+
+.auth-brand-shape-2 {
+  top: 60px;
+  right: -170px;
+  background-color: #000;
+  mix-blend-mode: soft-light;
+  animation-delay: 1s;
+}
+
+.auth-brand-shape-3 {
+  top: 230px;
+  right: -260px;
+  background-color: #fff;
+  mix-blend-mode: soft-light;
+  animation-delay: 2s;
+}
+
+@keyframes auth-brand-float {
+  0%,
+  100% {
+    transform: rotate(45deg) translateY(0);
+  }
+  25%,
+  75% {
+    transform: rotate(43deg) translateY(-20px);
+  }
+  50% {
+    transform: rotate(45deg) translateY(-40px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-brand-shape {
+    animation: auth-brand-float 9s linear infinite;
+  }
+}
+
+.auth-brand-icon {
+  border: 1px solid var(--auth-brand-accent);
+}
